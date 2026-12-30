@@ -55,3 +55,8 @@ RUN gem update bundler && \
     bundle config set --local path 'vendor/bundle'
 
 COPY --from=builder /app /app
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint
+RUN chmod +x /usr/local/bin/docker-entrypoint
+
+ENTRYPOINT ["docker-entrypoint"]
+CMD ["bundle", "exec", "rails", "server", "-p", "3000", "-b", "0.0.0.0"]
